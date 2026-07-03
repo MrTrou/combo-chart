@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+JP:wght@400&display=swap');
+
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --header-bg: #e5f0fc;
+  --ink: #2b3a4b;
+  --muted: #6b7787;
+  --tt-dur: 400ms;
+  --tt-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  min-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}
+
+.widget {
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.1);
+  overflow: hidden;
+}
+
+.widget__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  padding: 0 14px;
+  background: var(--header-bg);
+}
+
+.widget__body {
+  position: relative;
+  padding: 0;
+  background: #fcebeb;
+}
+
+/* Pixel constants below are reverse-engineered from the 800px reference frame. */
+.widget__metrics {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+  /* sidebar uses Roboto to match the reference's broken-bar $ glyph (Roboto digits ~2px narrower than SF Pro) */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget__metric {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 46.5px;
+  padding-right: 9px;
+  font-size: 24px;
+  font-weight: 400;
+  color: #524f4d;
+}
+
+.widget__metric--head {
+  height: 67px;
+  background: #ffffff;
+  color: #111111;
+  font-weight: 700;
+  font-family:
+    Roboto,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 22px;
+  /* reference "Tdy" header is left-aligned (~8px), not right-aligned like the data values */
+  justify-content: flex-start;
+  padding-left: 8px;
+  padding-right: 0;
+  padding-bottom: 4px;
+}
+
+.widget__metric--cell {
+  background: #f8f6f5;
+}
+
+/* reference $ = broken-bar glyph ~10x22px (verified in frame115); Roboto $ = 11x22 (1px match). digits stay SF Pro (0%=31). NOT Puritan: the old '23x19' ref was a contaminated measurement that caught the adjacent 0. */
+.widget__dollar {
+  font-family: Roboto, sans-serif;
+}
+
+/* Outside tooltip container (Highcharts appends it to <body>, OUTSIDE React's tree,
+   so this MUST be a global rule). 400ms easeOutQuart glide on position;
+   .no-anim suppresses the first-show slide-in from the page corner. */
+.highcharts-tooltip-container {
+  transition:
+    left var(--tt-dur) var(--tt-ease),
+    top var(--tt-dur) var(--tt-ease);
+  will-change: left, top, opacity;
+  pointer-events: none;
+}
+
+.highcharts-tooltip-container.no-anim {
+  transition: none !important;
+}
+
+/* leave effect: fade opacity to 0 while gliding to center (added on mouseleave, removed by the positioner on show) */
+.highcharts-tooltip-container.leaving {
+  transition:
+    left var(--tt-dur) var(--tt-ease),
+    top var(--tt-dur) var(--tt-ease),
+    opacity 300ms ease;
+  opacity: 0;
+}
