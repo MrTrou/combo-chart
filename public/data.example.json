@@ -1,0 +1,45 @@
+{
+  "categories": ["10.06.2026", "11.06.2026", "12.06.2026", "13.06.2026", "14.06.2026"],
+  "series": [
+    {
+      "name": "Cost",
+      "type": "areaspline",
+      "color": "#FFF39C",
+      "unit": "$",
+      "yAxis": 0,
+      "yAxisMax": 75,
+      "data": [2.04, 25.85, 44.36, 55.65, 63.75]
+    },
+    {
+      "name": "CPA",
+      "type": "bar",
+      "color": "#356FFD",
+      "unit": "$",
+      "yAxis": 1,
+      "yAxisMax": 80,
+      "data": [0.68, 0.86, 1.23, 0.79, 0.71]
+    },
+    {
+      "name": "ROI confirmed",
+      "type": "spline",
+      "color": "#0C8400",
+      "markerColor": "#35BF00",
+      "unit": "%",
+      "yAxis": 2,
+      "yAxisMax": 763,
+      "lineWidth": 5,
+      "zones": [{ "value": 75, "color": "#3BC201" }, { "color": "#0C8400" }],
+      "data": [610.78, 180.5, 161.47, 56.33, 357.25]
+    },
+    {
+      "name": "Conversions",
+      "type": "line",
+      "color": "#B500FE",
+      "unit": "",
+      "yAxis": 3,
+      "yAxisMax": 124,
+      "symbol": "square",
+      "data": [3, 30, 36, 70, 90]
+    }
+  ]
+}
